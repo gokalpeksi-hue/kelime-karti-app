@@ -257,8 +257,8 @@ class Istek(BaseHTTPRequestHandler):
         p = urlsplit(self.path)
         k = parse_qs(p.query).get("k", [""])[0]
         if p.path == "/" and ayar.anahtar and secrets.compare_digest(k.encode(), ayar.anahtar.encode()):
-            return self.yanit(303, b"", ek=[
-                ("Location", "/"),
+            # Anahtar adreste kalır; ana ekrana eklenen simge de onunla açılır.
+            return self.yanit(200, (BURASI / "index.html").read_bytes(), "text/html; charset=utf-8", [
                 ("Set-Cookie", f"anahtar={ayar.anahtar}; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000")])
         if not self.izinli():
             return self.yanit(403, "Bu adresi bilgisayardaki pencerede yazan linkle aç.".encode(),
